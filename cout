@@ -1,0 +1,101 @@
+for(int i = 0; i < SIZE; i++)
+{
+  cout << list->data << endl;
+  list = list->next;
+}
+
+#include <iostream>
+#include <cmath>
+using namespace std;
+
+struct node {
+  int data;
+  node* next;
+};
+
+void split (node* head,node*&a,node*&b) {
+    int count = 0; //should be making new nodes
+    node *countNode = head;
+    while(countNode != nullptr) {
+    countNode = countNode->next;
+    count++; }
+    int sum = (count / 2) + 1;
+    a = head;
+    b = head;
+    for(int i = 0; i < sum; i++)
+    {
+        b = b->next;
+    }
+    cout << "This is what is inside a after the split: " << a->data << endl;
+    cout << "This is what is inside b after the split: " << b->data << endl;;
+}
+
+node *merge(node* a, node* b) {
+  node *temp = new node;
+  if(a != nullptr && b != nullptr) {
+    while (a != nullptr && b != nullptr) {
+      if (a->data > b->data) {
+        temp->next = a;
+        a = a->next; }
+      else {
+        temp->next = b;
+        b = b->next;} 
+        }
+    }
+    if (a == nullptr)
+      temp->next = b;
+    else
+      temp->next = a;
+  return temp;
+}
+
+node *mergeSort(node* head) {
+  if(head == nullptr) {
+    return nullptr;
+  }
+  if(head->next == nullptr) {
+    return head;
+  }
+  node *a = new node;
+  node *b = new node;
+  split(head,a,b);
+  int test;
+  cin >> test;
+  node *newList = new node;
+  newList = merge(mergeSort(a), mergeSort(b));
+  return head;
+}
+
+int main() {
+  node *list = nullptr;
+  node *listHead = nullptr;
+  node *newList = new node;
+  int amount = 0;
+  int arr[8] = {8,1,3,5,7,2,9,8};
+  
+  for(int i = 0; i < 8; i++)
+  {
+    if(list == nullptr)
+    {
+        list = new node;
+        listHead = list;
+    }
+    else
+    {
+        list->next = new node;
+        list = list->next;
+    }
+    list->data = arr[i];
+    list->next = nullptr;
+  }
+  
+  newList = mergeSort(listHead);
+
+  /*for(int i = 0; i < 8; i++)
+    {
+        cout << listHead->data << endl;
+        listHead = listHead->next;
+    }*/
+  
+  return 0;
+}
